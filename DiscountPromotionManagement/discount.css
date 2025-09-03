@@ -93,3 +93,8 @@
             background-color: #ede9fe;
             color: #5b21b6;
         }
+        img.logo {
+            width: 70%;
+            height: auto;
+
+        }

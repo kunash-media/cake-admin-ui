@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
+<link rel="manifest" href="favicon_io/site.webmanifest">
     <title>Bakery Admin Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -48,6 +52,12 @@
         .mobile-sidebar.open {
             transform: translateX(0);
         }
+
+        img.logo {
+            width: 70%;
+            height: auto;
+
+        }
     </style>
 </head>
 <body class="bg-gray-50 overflow-x-hidden">
@@ -55,7 +65,8 @@
     <div class="fixed left-0 top-0 bg-dark text-white w-64 h-full flex-shrink-0 hidden md:flex flex-col sidebar-transition z-30" id="sidebar">
         <div class="p-4 border-b border-gray-700">
             <div class="flex items-center justify-between">
-                <span class="text-xl font-bold sidebar-text">Bakery Admin</span>
+                <!-- <span class="text-xl font-bold sidebar-text">Bakery Admin</span> -->
+                 <img src="./image/image.png" alt="logo" class="logo">
                 <button class="text-white hover:text-gray-300 transition-colors flex-shrink-0" id="toggleSidebar">
                     <i class="fas fa-chevron-left" id="toggleIcon"></i>
                 </button>

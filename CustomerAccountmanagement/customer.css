@@ -101,3 +101,8 @@
             background-color: #dbeafe;
             color: #1e40af;
         }
+        img.logo {
+            width: 70%;
+            height: auto;
+
+        }

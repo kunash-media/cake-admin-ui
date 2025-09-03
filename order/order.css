@@ -64,4 +64,8 @@
                 white-space: nowrap;
             }
         }
-    
+    img.logo {
+            width: 70%;
+            height: auto;
+
+        }
