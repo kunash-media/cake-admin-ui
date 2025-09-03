@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Account Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f8b195',
+                        secondary: '#f67280',
+                        dark: '#355c7d',
+                        light: '#f9f7f7',
+                        danger: '#c06c84',
+                        success: '#6c5b7b'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../staff/staff.css">
+    
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <!-- Desktop Sidebar -->
+    <div class="fixed left-0 top-0 bg-dark text-white w-64 h-full flex-shrink-0 hidden md:flex flex-col sidebar-transition z-30" id="sidebar">
+        <div class="p-4 border-b border-gray-700">
+            <div class="flex items-center justify-between">
+                <span class="text-xl font-bold sidebar-text">Bakery Admin</span>
+                <button class="text-white hover:text-gray-300 transition-colors flex-shrink-0" id="toggleSidebar">
+                    <i class="fas fa-chevron-left" id="toggleIcon"></i>
+                </button>
+            </div>
+        </div>
+        <nav class="flex-1 p-4 overflow-y-auto">
+            <ul class="space-y-2">
+                <li>
+                    <a href="../index.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Dashboard">
+                        <i class="fas fa-tachometer-alt min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../ProductManagement/productManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Product Management">
+                        <i class="fas fa-birthday-cake min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Product Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../sales/SalesReport.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Sales Reports">
+                        <i class="fas fa-chart-line min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Sales Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../order/orderManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Order Management">
+                        <i class="fas fa-shopping-bag min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Order Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../CustomerAccountmanagement/customerAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Customer Accounts">
+                        <i class="fas fa-users min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Customer Accounts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../DiscountPromotionManagement/discountPromotionManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Discounts & Promotions">
+                        <i class="fas fa-percent min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Discounts & Promotions</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../Inventory/inventoryManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Inventory">
+                        <i class="fas fa-boxes min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Inventory</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../staff/staffAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg bg-primary text-dark font-medium transition-colors group" title="Staff Management">
+                        <i class="fas fa-user-tie min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Staff Management</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="p-4 border-t border-gray-700">
+            <a href="../Login/login.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Logout">
+                <i class="fas fa-sign-out-alt min-w-[20px] flex-shrink-0"></i>
+                <span class="sidebar-text">Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden" id="sidebarOverlay" style="display: none;">
+        <div class="bg-dark text-white w-64 h-full mobile-sidebar" id="mobileSidebarContent">
+            <div class="p-4 border-b border-gray-700">
+                <div class="flex items-center justify-between">
+                    <span class="text-xl font-bold">Bakery Admin</span>
+                    <button class="text-white hover:text-gray-300" id="closeMobileSidebar">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <nav class="p-4 overflow-y-auto h-full">
+                <ul class="space-y-2">
+                    <li><a href="../index.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                    <li><a href="../ProductManagement/productManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-birthday-cake"></i><span>Product Management</span></a></li>
+                    <li><a href="../sales/SalesReport.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-chart-line"></i><span>Sales Reports</span></a></li>
+                    <li><a href="../order/orderManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-shopping-bag"></i><span>Order Management</span></a></li>
+                    <li><a href="../CustomerAccountmanagement/customerAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-users"></i><span>Customer Accounts</span></a></li>
+                    <li><a href="../DiscountPromotionManagement/discountPromotionManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-percent"></i><span>Discounts & Promotions</span></a></li>
+                    <li><a href="../Inventory/inventoryManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-boxes"></i><span>Inventory</span></a></li>
+                    <li><a href="../staff/staffAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg bg-primary text-dark font-medium mobile-nav-link"><i class="fas fa-user-tie"></i><span>Staff Management</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-0 md:ml-64 main-content-shift" id="mainContent">
+        <!-- Top Navbar -->
+        <nav class="bg-white shadow-sm border-b px-6 py-4 sticky top-0 z-20">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <button class="md:hidden text-gray-600 hover:text-gray-800" id="mobileToggleSidebar">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800">Staff Account Management</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-gray-800">
+                        <i class="fas fa-bell text-xl"></i>
+                    </button>
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="p-6">
+            <!-- Header Section -->
+            <div class="mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-semibold text-gray-800">Manage Staff Accounts</h2>
+                        <p class="text-gray-600 mt-1">Add, edit, and manage staff members and their roles</p>
+                    </div>
+                    <button class="bg-primary hover:bg-orange-300 text-dark font-medium px-6 py-2 rounded-lg transition-colors flex items-center space-x-2" id="addStaffBtn">
+                        <i class="fas fa-plus"></i>
+                        <span>Add New Staff</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Staff Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Total Staff</p>
+                            <p class="text-2xl font-bold text-gray-800" id="totalStaff">12</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users text-blue-600"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Active Staff</p>
+                            <p class="text-2xl font-bold text-green-600" id="activeStaff">10</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-user-check text-green-600"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Pending Approval</p>
+                            <p class="text-2xl font-bold text-orange-600" id="pendingStaff">2</p>
+                        </div>
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-user-clock text-orange-600"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Filter Section -->
+            <div class="bg-white p-4 rounded-lg shadow-sm border mb-6">
+                <div class="flex flex-col sm:flex-row gap-4 items-center">
+                    <div class="flex-1 relative">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" placeholder="Search staff by name or email..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" id="searchInput">
+                    </div>
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" id="roleFilter">
+                        <option value="">All Roles</option>
+                        <option value="manager">Manager</option>
+                        <option value="baker">Baker</option>
+                        <option value="cashier">Cashier</option>
+                        <option value="decorator">Decorator</option>
+                    </select>
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Staff Table -->
+            <div class="bg-white rounded-lg shadow-sm border overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Staff Member</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Active</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="staffTableBody">
+                            <!-- Staff data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Staff Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-50 modal" id="staffModal">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-md w-full fade-in">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800" id="modalTitle">Add New Staff Member</h3>
+                </div>
+                <form class="p-6 space-y-4" id="staffForm">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" id="staffName" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" id="staffEmail" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" id="staffPhone">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Role</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" id="staffRole" required>
+                            <option value="">Select Role</option>
+                            <option value="manager">Manager</option>
+                            <option value="baker">Baker</option>
+                            <option value="cashier">Cashier</option>
+                            <option value="decorator">Decorator</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" id="staffStatus">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="pending">Pending Approval</option>
+                        </select>
+                    </div>
+                </form>
+                <div class="px-6 py-4 border-t border-gray-200 flex justify-end space-x-3">
+                    <button class="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors" id="cancelBtn">Cancel</button>
+                    <button class="px-6 py-2 bg-primary hover:bg-orange-300 text-dark font-medium rounded-lg transition-colors" id="saveStaffBtn">Save Staff</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Role Permissions Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-50 modal" id="permissionsModal">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-lg w-full fade-in">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800">Role Permissions</h3>
+                    <p class="text-sm text-gray-600 mt-1" id="permissionRoleName">Managing permissions for: Manager</p>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Dashboard Access</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="dashboardPerm">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Product Management</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="productPerm">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Order Management</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="orderPerm">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Sales Reports</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="salesPerm">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Inventory Management</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="inventoryPerm">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-700">Staff Management</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" id="staffPerm">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-6 py-4 border-t border-gray-200 flex justify-end space-x-3">
+                    <button class="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors" id="cancelPermBtn">Cancel</button>
+                    <button class="px-6 py-2 bg-primary hover:bg-orange-300 text-dark font-medium rounded-lg transition-colors" id="savePermBtn">Save Permissions</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../staff/staff.js"></script>
+</body>
+</html>

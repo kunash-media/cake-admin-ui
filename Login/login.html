@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Management - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../Login/login.css">
+</head>
+<body class="bg-gradient-to-br from-orange-100 via-amber-50 to-yellow-100 min-h-screen">
+    <div id="container" class="relative min-h-screen flex items-center justify-center p-2 sm:p-4">
+        <!-- Main Container -->
+        <div class="relative bg-white rounded-xl sm:rounded-2xl shadow-2xl overflow-hidden w-full max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-3xl min-h-[450px] sm:min-h-[500px] lg:min-h-[550px]">
+            
+            <!-- Login Form -->
+            <div id="loginContainer" class="absolute inset-0 w-full h-full flex">
+                <!-- Form Section -->
+                <div class="w-full lg:w-1/2 flex items-center justify-center p-4 sm:p-6 lg:p-12">
+                    <form id="loginForm" class="w-full max-w-xs sm:max-w-md space-y-4 sm:space-y-6">
+                        <div class="text-center">
+                            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 mb-2">Sign In</h1>
+                            <span class="text-gray-500 text-xs sm:text-sm">Enter your credentials to access the bakery system</span>
+                        </div>
+                        
+                        <!-- Input Fields -->
+                        <div class="space-y-3 sm:space-y-4">
+                            <div class="relative">
+                                <i class="fas fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                                <input type="email" id="loginEmail" placeholder="Email" required 
+                                       class="w-full pl-10 pr-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition-all">
+                            </div>
+                            <div class="relative">
+                                <i class="fas fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                                <input type="password" id="loginPassword" placeholder="Password" required 
+                                       class="w-full pl-10 pr-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition-all">
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <a href="#" class="text-orange-500 hover:text-orange-600 text-xs sm:text-sm transition-colors">Forgot your password?</a>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-white py-2.5 sm:py-3 rounded-lg font-semibold text-sm sm:text-base hover:from-orange-600 hover:to-amber-600 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                            Sign In
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Image/Info Section for Login -->
+                <div class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-orange-500 to-amber-500 items-center justify-center p-8 xl:p-12 text-white">
+                    <div class="text-center space-y-4 xl:space-y-6">
+                        <div class="w-48 h-48 xl:w-64 xl:h-64 mx-auto rounded-full overflow-hidden shadow-xl">
+                            <img src="https://img.freepik.com/free-vector/bakery-shop-with-bakery-products_1308-34023.jpg" 
+                                 alt="Bakery Shop" class="w-full h-full object-cover">
+                        </div>
+                        <h2 class="text-2xl xl:text-3xl font-bold">Hello, Friend!</h2>
+                        <p class="text-base xl:text-lg opacity-90">Enter your personal details and start your journey with our bakery management system</p>
+                        <button id="signUpBtn" class="border-2 border-white text-white px-6 xl:px-8 py-2.5 xl:py-3 rounded-lg font-semibold hover:bg-white hover:text-orange-500 transition-all duration-300">
+                            Sign Up
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Signup Form -->
+            <div id="signupContainer" class="absolute inset-0 w-full h-full transform translate-x-full transition-transform duration-500 ease-in-out flex">
+                <!-- Image/Info Section for Signup -->
+                <div class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-amber-500 to-orange-500 items-center justify-center p-8 xl:p-12 text-white">
+                    <div class="text-center space-y-4 xl:space-y-6">
+                        <div class="w-48 h-48 xl:w-64 xl:h-64 mx-auto rounded-full overflow-hidden shadow-xl">
+                            <img src="https://img.freepik.com/free-vector/hand-drawn-bakery-shop_23-2149387484.jpg" 
+                                 alt="Bakery Illustration" class="w-full h-full object-cover">
+                        </div>
+                        <h2 class="text-2xl xl:text-3xl font-bold">Welcome Back!</h2>
+                        <p class="text-base xl:text-lg opacity-90">To keep connected with our bakery management system, please login with your personal info</p>
+                        <button id="signInBtn" class="border-2 border-white text-white px-6 xl:px-8 py-2.5 xl:py-3 rounded-lg font-semibold hover:bg-white hover:text-amber-500 transition-all duration-300">
+                            Sign In
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Form Section -->
+                <div class="w-full lg:w-1/2 flex items-center justify-center p-4 sm:p-6 lg:p-12 lg:order-2">
+                    <form id="signupForm" class="w-full max-w-xs sm:max-w-md space-y-4 sm:space-y-5">
+                        <div class="text-center">
+                            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 mb-2">Create Account</h1>
+                            <span class="text-gray-500 text-xs sm:text-sm">Fill in your details to register</span>
+                        </div>
+                        
+                        <!-- Input Fields -->
+                        <div class="space-y-3 sm:space-y-4">
+                            <div class="relative">
+                                <i class="fas fa-phone absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                                <input type="tel" id="signupMobileNo" placeholder="Mobile Number" required 
+                                       class="w-full pl-10 pr-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition-all">
+                            </div>
+                            <div class="relative">
+                                <i class="fas fa-envelope absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                                <input type="email" id="signupEmail" placeholder="Email" required 
+                                       class="w-full pl-10 pr-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition-all">
+                            </div>
+                            <div class="relative">
+                                <i class="fas fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                                <input type="text" id="signupFullName" placeholder="Full Name" required 
+                                       class="w-full pl-10 pr-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition-all">
+                            </div>
+                            <div class="relative">
+                                <i class="fas fa-venus-mars absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                                <select id="signupGender" required 
+                                        class="w-full pl-10 pr-10 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition-all appearance-none bg-white">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="relative">
+                                <i class="fas fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                                <input type="password" id="signupPassword" placeholder="Password" required 
+                                       class="w-full pl-10 pr-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition-all">
+                            </div>
+                            <div class="relative">
+                                <i class="fas fa-user-tag absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                                <select id="signupRole" required 
+                                        class="w-full pl-10 pr-10 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition-all appearance-none bg-white">
+                                    <option value="">Select Role</option>
+                                    <option value="ROLE_CUSTOMER">Customer</option>
+                                    <option value="ROLE_STAFF">Staff</option>
+                                    <option value="ROLE_ADMIN">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white py-2.5 sm:py-3 rounded-lg font-semibold text-sm sm:text-base hover:from-amber-600 hover:to-orange-600 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                            Sign Up
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Mobile Toggle Buttons -->
+            <div class="lg:hidden absolute bottom-2 sm:bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 sm:space-x-4">
+                <button id="mobileSignInBtn" class="px-4 sm:px-6 py-2 bg-orange-500 text-white rounded-lg font-semibold text-sm sm:text-base opacity-50 transition-all">
+                    Sign In
+                </button>
+                <button id="mobileSignUpBtn" class="px-4 sm:px-6 py-2 bg-amber-500 text-white rounded-lg font-semibold text-sm sm:text-base transition-all">
+                    Sign Up
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast bg-white border border-gray-200 rounded-lg shadow-lg p-4 max-w-sm">
+        <div id="toastMessage" class="text-gray-800"></div>
+    </div>
+
+    <!-- Demo Success Section (replaces admin section) -->
+    <div id="successSection" style="display:none;" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md mx-4 text-center">
+            <div class="text-green-500 text-6xl mb-4">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Welcome to Bakery Management!</h2>
+            <p class="text-gray-600 mb-4">Login successful. You would now be redirected to the dashboard.</p>
+            <button onclick="closeSuccessModal()" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold transition-all">
+                Continue
+            </button>
+        </div>
+    </div>
+
+    <script src="../Login/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Account Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f8b195',
+                        secondary: '#f67280',
+                        dark: '#355c7d',
+                        light: '#f9f7f7',
+                        danger: '#c06c84',
+                        success: '#6c5b7b'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../CustomerAccountmanagement/customer.css">
+
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <!-- Desktop Sidebar -->
+    <div class="fixed left-0 top-0 bg-dark text-white w-64 h-full flex-shrink-0 hidden md:flex flex-col sidebar-transition z-30" id="sidebar">
+        <div class="p-4 border-b border-gray-700">
+            <div class="flex items-center justify-between">
+                <span class="text-xl font-bold sidebar-text">Bakery Admin</span>
+                <button class="text-white hover:text-gray-300 transition-colors flex-shrink-0" id="toggleSidebar">
+                    <i class="fas fa-chevron-left" id="toggleIcon"></i>
+                </button>
+            </div>
+        </div>
+        <nav class="flex-1 p-4 overflow-y-auto">
+            <ul class="space-y-2">
+                <li>
+                    <a href="../index.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Dashboard">
+                        <i class="fas fa-tachometer-alt min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../ProductManagement/productManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Product Management">
+                        <i class="fas fa-birthday-cake min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Product Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../sales/SalesReport.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Sales Reports">
+                        <i class="fas fa-chart-line min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Sales Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../order/orderManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Order Management">
+                        <i class="fas fa-shopping-bag min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Order Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../CustomerAccountmanagement/customerAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg bg-primary text-dark font-medium transition-colors group" title="Customer Accounts">
+                        <i class="fas fa-users min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Customer Accounts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../DiscountPromotionManagement/discountPromotionManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Discounts & Promotions">
+                        <i class="fas fa-percent min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Discounts & Promotions</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../Inventory/inventoryManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Inventory">
+                        <i class="fas fa-boxes min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Inventory</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../staff/staffAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Staff Management">
+                        <i class="fas fa-user-tie min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Staff Management</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="p-4 border-t border-gray-700">
+            <a href="../Login/login.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Logout">
+                <i class="fas fa-sign-out-alt min-w-[20px] flex-shrink-0"></i>
+                <span class="sidebar-text">Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden" id="sidebarOverlay" style="display: none;">
+        <div class="bg-dark text-white w-64 h-full mobile-sidebar" id="mobileSidebarContent">
+            <div class="p-4 border-b border-gray-700">
+                <div class="flex items-center justify-between">
+                    <span class="text-xl font-bold">Bakery Admin</span>
+                    <button class="text-white hover:text-gray-300" id="closeMobileSidebar">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <nav class="p-4 overflow-y-auto h-full">
+                <ul class="space-y-2">
+                    <li><a href="../index.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                    <li><a href="../ProductManagement/productManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-birthday-cake"></i><span>Product Management</span></a></li>
+                    <li><a href="../sales/SalesReport.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-chart-line"></i><span>Sales Reports</span></a></li>
+                    <li><a href="../order/orderManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-shopping-bag"></i><span>Order Management</span></a></li>
+                    <li><a href="../CustomerAccountmanagement/customerAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg bg-primary text-dark font-medium mobile-nav-link"><i class="fas fa-users"></i><span>Customer Accounts</span></a></li>
+                    <li><a href="../DiscountPromotionManagement/discountPromotionManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-percent"></i><span>Discounts & Promotions</span></a></li>
+                    <li><a href="../Inventory/inventoryManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-boxes"></i><span>Inventory</span></a></li>
+                    <li><a href="../staff/staffAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-user-tie"></i><span>Staff Management</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-0 md:ml-64 main-content-shift" id="mainContent">
+        <!-- Top Navbar -->
+        <nav class="bg-white shadow-sm border-b px-6 py-4 sticky top-0 z-20">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <button class="md:hidden text-gray-600 hover:text-gray-800" id="mobileToggleSidebar">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800">Customer Account Management</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-gray-800">
+                        <i class="fas fa-bell text-xl"></i>
+                    </button>
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="p-6">
+            <div class="bg-white rounded-lg shadow-sm">
+                <!-- Card Header -->
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                    <h2 class="text-xl font-semibold text-gray-800">Customer Accounts</h2>
+                    <div class="flex space-x-2">
+                        <button id="exportCustomersBtn" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-4 py-2 rounded-lg transition-colors flex items-center space-x-2">
+                            <i class="fas fa-download"></i>
+                            <span>Export</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters and Search -->
+                <div class="p-6 border-b border-gray-200">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-search text-gray-400"></i>
+                            </div>
+                            <input type="text" id="searchInput" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Search customers...">
+                        </div>
+                        <select id="statusFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="flagged">Flagged</option>
+                        </select>
+                        <select id="sortFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">Sort by</option>
+                            <option value="name-asc">Name (A-Z)</option>
+                            <option value="name-desc">Name (Z-A)</option>
+                            <option value="date-newest">Newest First</option>
+                            <option value="date-oldest">Oldest First</option>
+                            <option value="orders-most">Most Orders</option>
+                        </select>
+                        <select id="orderCountFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">All Customers</option>
+                            <option value="new">New Customers (0-2 orders)</option>
+                            <option value="regular">Regular (3-10 orders)</option>
+                            <option value="vip">VIP (10+ orders)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Customer Stats -->
+                <div class="p-6 border-b border-gray-200">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-blue-600" id="totalCustomers">0</div>
+                            <div class="text-sm text-blue-600">Total Customers</div>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-green-600" id="activeCustomers">0</div>
+                            <div class="text-sm text-green-600">Active Customers</div>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-yellow-600" id="newThisMonth">0</div>
+                            <div class="text-sm text-yellow-600">New This Month</div>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-red-600" id="flaggedAccounts">0</div>
+                            <div class="text-sm text-red-600">Flagged Accounts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customers Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contact</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Orders</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total Spent</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Join Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Customers will be loaded here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                    <div class="text-sm text-gray-700">
+                        Showing <span id="paginationFrom">1</span> to <span id="paginationTo">10</span> of <span id="paginationTotal">0</span> customers
+                    </div>
+                    <div class="flex space-x-2">
+                        <button id="prevPageBtn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Previous
+                        </button>
+                        <button id="nextPageBtn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Next
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Detail Modal -->
+    <div id="customerDetailModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white">
+                    <h3 class="text-lg font-semibold text-gray-800">Customer Details</h3>
+                    <button id="closeDetailModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="customerDetailContent" class="p-6">
+                    <!-- Customer details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Customer Modal -->
+    <div id="editCustomerModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white">
+                    <h3 class="text-lg font-semibold text-gray-800">Edit Customer Information</h3>
+                    <button id="closeEditModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <form id="editCustomerForm" class="p-6">
+                    <input type="hidden" id="editCustomerId">
+                    
+                    <!-- Alert for confirmation -->
+                    <div id="editConfirmAlert" class="bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded-lg mb-6 hidden">
+                        <div class="flex items-center">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            <span class="font-medium">Please review all changes carefully before updating.</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="editFirstName" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                            <input type="text" id="editFirstName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label for="editLastName" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                            <input type="text" id="editLastName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label for="editEmail" class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                            <input type="email" id="editEmail" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label for="editPhone" class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                            <input type="tel" id="editPhone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="editAddress" class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                            <textarea id="editAddress" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                        <div>
+                            <label for="editStatus" class="block text-sm font-medium text-gray-700 mb-2">Account Status</label>
+                            <select id="editStatus" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="flagged">Flagged</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="editNotes" class="block text-sm font-medium text-gray-700 mb-2">Admin Notes</label>
+                            <textarea id="editNotes" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Internal notes about this customer..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Confirmation Section -->
+                    <div class="mt-6 p-4 bg-gray-50 rounded-lg border-t">
+                        <div class="flex items-center mb-3">
+                            <input type="checkbox" id="confirmChanges" class="mr-2">
+                            <label for="confirmChanges" class="text-sm font-medium text-gray-700">I confirm that all the information entered is accurate</label>
+                        </div>
+                        <div class="text-xs text-gray-500">This action will update the customer's account information immediately.</div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-end space-x-3 border-t pt-6">
+                        <button type="button" id="cancelEditCustomer" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">Cancel</button>
+                        <button type="submit" id="updateCustomerBtn" class="px-6 py-2 bg-primary hover:bg-orange-300 text-dark font-medium rounded-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled>Update Customer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Customer Modal -->
+    <div id="contactCustomerModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-lg w-full">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800">Contact Customer</h3>
+                </div>
+                <form id="contactCustomerForm" class="p-6">
+                    <input type="hidden" id="contactCustomerId">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="contactSubject" class="block text-sm font-medium text-gray-700 mb-2">Subject *</label>
+                            <input type="text" id="contactSubject" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label for="contactMessage" class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+                            <textarea id="contactMessage" rows="5" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Type your message here..." required></textarea>
+                        </div>
+                        <div>
+                            <label for="contactMethod" class="block text-sm font-medium text-gray-700 mb-2">Contact Method</label>
+                            <select id="contactMethod" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="email">Email</option>
+                                <option value="phone">Phone</option>
+                                <option value="sms">SMS</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end space-x-3 border-t pt-6">
+                        <button type="button" id="cancelContactCustomer" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flag Account Modal -->
+    <div id="flagAccountModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-md w-full">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800">Flag Account for Review</h3>
+                </div>
+                <form id="flagAccountForm" class="p-6">
+                    <input type="hidden" id="flagCustomerId">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="flagReason" class="block text-sm font-medium text-gray-700 mb-2">Reason for Flagging *</label>
+                            <select id="flagReason" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                <option value="">Select a reason</option>
+                                <option value="payment_issues">Payment Issues</option>
+                                <option value="multiple_returns">Multiple Returns/Complaints</option>
+                                <option value="suspicious_activity">Suspicious Activity</option>
+                                <option value="policy_violation">Policy Violation</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="flagNotes" class="block text-sm font-medium text-gray-700 mb-2">Additional Notes</label>
+                            <textarea id="flagNotes" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Provide details about why this account is being flagged..."></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end space-x-3 border-t pt-6">
+                        <button type="button" id="cancelFlagAccount" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg">Flag Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification hidden">
+        <div class="flex items-start">
+            <div class="flex-shrink-0">
+                <i id="notificationIcon" class="fas fa-info-circle"></i>
+            </div>
+            <div class="ml-3 w-0 flex-1 pt-0.5">
+                <p id="notificationMessage" class="text-sm font-medium">Notification message</p>
+            </div>
+            <div class="ml-4 flex-shrink-0 flex">
+                <button id="closeNotification" class="bg-white rounded-md inline-flex text-gray-400 hover:text-gray-500 focus:outline-none">
+                    <span class="sr-only">Close</span>
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../CustomerAccountmanagement/customer.js"></script>
+   </body>
+</html>

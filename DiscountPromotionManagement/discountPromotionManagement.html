@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discount and Promotion Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f8b195',
+                        secondary: '#f67280',
+                        dark: '#355c7d',
+                        light: '#f9f7f7',
+                        danger: '#c06c84',
+                        success: '#6c5b7b'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../DiscountPromotionManagement/discount.css">
+   
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <!-- Desktop Sidebar -->
+    <div class="fixed left-0 top-0 bg-dark text-white w-64 h-full flex-shrink-0 hidden md:flex flex-col sidebar-transition z-30" id="sidebar">
+        <div class="p-4 border-b border-gray-700">
+            <div class="flex items-center justify-between">
+                <span class="text-xl font-bold sidebar-text">Bakery Admin</span>
+                <button class="text-white hover:text-gray-300 transition-colors flex-shrink-0" id="toggleSidebar">
+                    <i class="fas fa-chevron-left" id="toggleIcon"></i>
+                </button>
+            </div>
+        </div>
+        <nav class="flex-1 p-4 overflow-y-auto">
+            <ul class="space-y-2">
+                <li>
+                    <a href="../index.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Dashboard">
+                        <i class="fas fa-tachometer-alt min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../ProductManagement/productManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Product Management">
+                        <i class="fas fa-birthday-cake min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Product Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../sales/SalesReport.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Sales Reports">
+                        <i class="fas fa-chart-line min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Sales Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../order/orderManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Order Management">
+                        <i class="fas fa-shopping-bag min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Order Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../CustomerAccountmanagement/customerAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Customer Accounts">
+                        <i class="fas fa-users min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Customer Accounts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../DiscountPromotionManagement/discountPromotionManagement.html" class="flex items-center space-x-3 p-3 rounded-lg bg-primary text-dark font-medium transition-colors group" title="Discounts & Promotions">
+                        <i class="fas fa-percent min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Discounts & Promotions</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../Inventory/inventoryManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Inventory">
+                        <i class="fas fa-boxes min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Inventory</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../staff/staffAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Staff Management">
+                        <i class="fas fa-user-tie min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Staff Management</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="p-4 border-t border-gray-700">
+            <a href="../Login/login.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Logout">
+                <i class="fas fa-sign-out-alt min-w-[20px] flex-shrink-0"></i>
+                <span class="sidebar-text">Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden" id="sidebarOverlay" style="display: none;">
+        <div class="bg-dark text-white w-64 h-full mobile-sidebar" id="mobileSidebarContent">
+            <div class="p-4 border-b border-gray-700">
+                <div class="flex items-center justify-between">
+                    <span class="text-xl font-bold">Bakery Admin</span>
+                    <button class="text-white hover:text-gray-300" id="closeMobileSidebar">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <nav class="p-4 overflow-y-auto h-full">
+                <ul class="space-y-2">
+                    <li><a href="dashboard.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                    <li><a href="productManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-birthday-cake"></i><span>Product Management</span></a></li>
+                    <li><a href="SalesReport.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-chart-line"></i><span>Sales Reports</span></a></li>
+                    <li><a href="orderManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-shopping-bag"></i><span>Order Management</span></a></li>
+                    <li><a href="customerAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-users"></i><span>Customer Accounts</span></a></li>
+                    <li><a href="discountPromotionManagement.html" class="flex items-center space-x-3 p-3 rounded-lg bg-primary text-dark font-medium mobile-nav-link"><i class="fas fa-percent"></i><span>Discounts & Promotions</span></a></li>
+                    <li><a href="inventoryManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-boxes"></i><span>Inventory</span></a></li>
+                    <li><a href="staffAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-user-tie"></i><span>Staff Management</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-0 md:ml-64 main-content-shift" id="mainContent">
+        <!-- Top Navbar -->
+        <nav class="bg-white shadow-sm border-b px-6 py-4 sticky top-0 z-20">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <button class="md:hidden text-gray-600 hover:text-gray-800" id="mobileToggleSidebar">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800">Discount and Promotion Management</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-gray-800">
+                        <i class="fas fa-bell text-xl"></i>
+                    </button>
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="p-6">
+            <div class="bg-white rounded-lg shadow-sm">
+                <!-- Card Header -->
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                    <h2 class="text-xl font-semibold text-gray-800">Discounts & Promotions</h2>
+                    <div class="flex space-x-2">
+                        <button id="createDiscountBtn" class="bg-primary hover:bg-orange-300 text-dark font-medium px-4 py-2 rounded-lg transition-colors flex items-center space-x-2">
+                            <i class="fas fa-plus"></i>
+                            <span>Create Discount</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters and Search -->
+                <div class="p-6 border-b border-gray-200">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-search text-gray-400"></i>
+                            </div>
+                            <input type="text" id="searchInput" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Search discounts...">
+                        </div>
+                        <select id="statusFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="expired">Expired</option>
+                        </select>
+                        <select id="typeFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">All Types</option>
+                            <option value="percentage">Percentage Off</option>
+                            <option value="fixed">Fixed Amount</option>
+                        </select>
+                        <select id="sortFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">Sort by</option>
+                            <option value="date-newest">Newest First</option>
+                            <option value="date-oldest">Oldest First</option>
+                            <option value="usage-high">Most Used</option>
+                            <option value="usage-low">Least Used</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Discount Stats -->
+                <div class="p-6 border-b border-gray-200">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-blue-600" id="totalDiscounts">0</div>
+                            <div class="text-sm text-blue-600">Total Discounts</div>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-green-600" id="activeDiscounts">0</div>
+                            <div class="text-sm text-green-600">Active Discounts</div>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-yellow-600" id="totalSavings">$0</div>
+                            <div class="text-sm text-yellow-600">Total Customer Savings</div>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-purple-600" id="totalUsage">0</div>
+                            <div class="text-sm text-purple-600">Total Times Used</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discounts Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Code</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Value</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Usage</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Expires</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="discountsTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Discounts will be loaded here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                    <div class="text-sm text-gray-700">
+                        Showing <span id="paginationFrom">1</span> to <span id="paginationTo">10</span> of <span id="paginationTotal">0</span> discounts
+                    </div>
+                    <div class="flex space-x-2">
+                        <button id="prevPageBtn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Previous
+                        </button>
+                        <button id="nextPageBtn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Next
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create/Edit Discount Modal -->
+    <div id="discountModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white">
+                    <h3 class="text-lg font-semibold text-gray-800" id="discountModalTitle">Create New Discount</h3>
+                    <button id="closeDiscountModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <form id="discountForm" class="p-6">
+                    <input type="hidden" id="discountId">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2">
+                            <label for="discountCode" class="block text-sm font-medium text-gray-700 mb-2">Discount Code *</label>
+                            <div class="flex">
+                                <input type="text" id="discountCode" class="flex-1 px-3 py-2 border border-gray-300 rounded-l-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                <button type="button" id="generateCodeBtn" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-r-lg transition-colors">
+                                    Generate
+                                </button>
+                            </div>
+                            <p class="mt-1 text-xs text-gray-500">Code must be unique and between 5-20 characters</p>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label for="discountDescription" class="block text-sm font-medium text-gray-700 mb-2">Description *</label>
+                            <input type="text" id="discountDescription" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                            <p class="mt-1 text-xs text-gray-500">This will be shown to customers when they apply the discount</p>
+                        </div>
+                        
+                        <div>
+                            <label for="discountType" class="block text-sm font-medium text-gray-700 mb-2">Discount Type *</label>
+                            <select id="discountType" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                <option value="">Select type</option>
+                                <option value="percentage">Percentage Off</option>
+                                <option value="fixed">Fixed Amount Off</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="discountValue" class="block text-sm font-medium text-gray-700 mb-2">Discount Value *</label>
+                            <div class="relative">
+                                <div id="discountSymbol" class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-500">
+                                    %
+                                </div>
+                                <input type="number" id="discountValue" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="discountMinOrder" class="block text-sm font-medium text-gray-700 mb-2">Minimum Order Amount</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-500">
+                                    $
+                                </div>
+                                <input type="number" id="discountMinOrder" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" min="0" step="0.01">
+                            </div>
+                            <p class="mt-1 text-xs text-gray-500">Leave blank for no minimum</p>
+                        </div>
+                        
+                        <div>
+                            <label for="discountMaxDiscount" class="block text-sm font-medium text-gray-700 mb-2">Maximum Discount Amount</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-500">
+                                    $
+                                </div>
+                                <input type="number" id="discountMaxDiscount" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" min="0" step="0.01">
+                            </div>
+                            <p class="mt-1 text-xs text-gray-500">Leave blank for no maximum</p>
+                        </div>
+                        
+                        <div>
+                            <label for="discountStartDate" class="block text-sm font-medium text-gray-700 mb-2">Start Date *</label>
+                            <input type="date" id="discountStartDate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                        </div>
+                        
+                        <div>
+                            <label for="discountEndDate" class="block text-sm font-medium text-gray-700 mb-2">End Date *</label>
+                            <input type="date" id="discountEndDate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label for="discountApplicability" class="block text-sm font-medium text-gray-700 mb-2">Applicability *</label>
+                            <select id="discountApplicability" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                                <option value="all">All Products</option>
+                                <option value="category">Specific Categories</option>
+                                <option value="product">Specific Products</option>
+                            </select>
+                        </div>
+                        
+                        <div class="md:col-span-2 hidden" id="categoriesContainer">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Select Categories</label>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="category-cakes" value="cakes" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="category-cakes" class="ml-2 text-sm text-gray-700">Cakes</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="category-cupcakes" value="cupcakes" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="category-cupcakes" class="ml-2 text-sm text-gray-700">Cupcakes</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="category-pastries" value="pastries" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="category-pastries" class="ml-2 text-sm text-gray-700">Pastries</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="category-cookies" value="cookies" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="category-cookies" class="ml-2 text-sm text-gray-700">Cookies</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="category-breads" value="breads" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="category-breads" class="ml-2 text-sm text-gray-700">Breads</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="md:col-span-2 hidden" id="productsContainer">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Select Products</label>
+                            <div class="space-y-2 max-h-60 overflow-y-auto p-2 border border-gray-200 rounded-lg">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="product-1" value="1" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="product-1" class="ml-2 text-sm text-gray-700">Chocolate Cake</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="product-2" value="2" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="product-2" class="ml-2 text-sm text-gray-700">Vanilla Cupcake</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="product-3" value="3" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="product-3" class="ml-2 text-sm text-gray-700">Red Velvet Cake</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="product-4" value="4" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="product-4" class="ml-2 text-sm text-gray-700">Cheesecake</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="product-5" value="5" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="product-5" class="ml-2 text-sm text-gray-700">Croissant</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label for="discountUsageLimit" class="block text-sm font-medium text-gray-700 mb-2">Usage Limit</label>
+                            <input type="number" id="discountUsageLimit" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" min="1">
+                            <p class="mt-1 text-xs text-gray-500">Maximum number of times this discount can be used (leave blank for unlimited)</p>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="discountIsActive" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                <label for="discountIsActive" class="ml-2 text-sm text-gray-700">Active</label>
+                            </div>
+                            <p class="mt-1 text-xs text-gray-500">Inactive discounts cannot be used by customers</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-end space-x-3 border-t pt-6">
+                        <button type="button" id="cancelDiscount" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">Cancel</button>
+                        <button type="submit" id="saveDiscountBtn" class="px-6 py-2 bg-primary hover:bg-orange-300 text-dark font-medium rounded-lg">Save Discount</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Discount Usage Modal -->
+    <div id="usageModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white">
+                    <h3 class="text-lg font-semibold text-gray-800">Discount Usage Details</h3>
+                    <button id="closeUsageModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div class="mb-6">
+                        <h4 class="text-md font-medium text-gray-900 mb-2" id="usageDiscountCode">SUMMER20</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-gray-50 p-3 rounded-lg">
+                                <div class="text-sm text-gray-500">Total Usage</div>
+                                <div class="text-lg font-semibold" id="usageTotal">0</div>
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded-lg">
+                                <div class="text-sm text-gray-500">Total Discount</div>
+                                <div class="text-lg font-semibold" id="usageAmount">$0</div>
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded-lg">
+                                <div class="text-sm text-gray-500">Remaining</div>
+                                <div class="text-lg font-semibold" id="usageRemaining">Unlimited</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-md font-medium text-gray-900 mb-4">Recent Orders Using This Discount</h4>
+                        <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 rounded-lg">
+                            <table class="min-w-full divide-y divide-gray-300">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">Order #</th>
+                                        <th scope="col" class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">Customer</th>
+                                        <th scope="col" class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">Date</th>
+                                        <th scope="col" class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">Amount</th>
+                                        <th scope="col" class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">Discount</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200 bg-white" id="usageTableBody">
+                                    <!-- Usage data will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-md w-full">
+                <div class="p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="flex-shrink-0 h-10 w-10 bg-red-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-exclamation text-red-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-medium text-gray-900" id="confirmTitle">Delete Discount</h3>
+                            <div class="mt-1 text-sm text-gray-500" id="confirmMessage">Are you sure you want to delete this discount? This action cannot be undone.</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end space-x-3">
+                        <button type="button" id="cancelConfirm" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">Cancel</button>
+                        <button type="button" id="confirmAction" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification hidden">
+        <div class="flex items-start">
+            <div class="flex-shrink-0">
+                <i id="notificationIcon" class="fas fa-info-circle"></i>
+            </div>
+            <div class="ml-3 w-0 flex-1 pt-0.5">
+                <p id="notificationMessage" class="text-sm font-medium">Notification message</p>
+            </div>
+            <div class="ml-4 flex-shrink-0 flex">
+                <button id="closeNotification" class="bg-white rounded-md inline-flex text-gray-400 hover:text-gray-500 focus:outline-none">
+                    <span class="sr-only">Close</span>
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+<script src="../DiscountPromotionManagement/discount.js"></script>
+
+    </body>
+</html>

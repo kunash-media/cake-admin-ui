@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Ticket Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+   <link rel="stylesheet" href="../ticket/ticket.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+            <div class="text-center mb-6">
+                <i class="fas fa-headset text-4xl text-blue-600 mb-4"></i>
+                <h1 class="text-2xl font-bold text-gray-800">Support Ticket Management</h1>
+                <p class="text-gray-600">Login to manage support tickets</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Username</label>
+                    <input type="text" id="username" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder="Enter username" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                    <input type="password" id="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" placeholder="Enter password" required>
+                </div>
+                
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200">
+                    Login
+                </button>
+                
+                <div id="loginError" class="mt-4 text-red-600 text-sm text-center hidden"></div>
+                
+                <div class="mt-4 text-center text-sm text-gray-600">
+                    <p>Demo credentials:</p>
+                    <p>Username: <strong>support</strong></p>
+                    <p>Password: <strong>password</strong></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardScreen" class="hidden">
+        <!-- Header -->
+        <header class="bg-blue-600 text-white p-4 shadow-lg">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-xl font-bold">Support Dashboard</h1>
+                    <p class="text-blue-100 text-sm" id="welcomeMessage">Welcome, Support Agent</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <p class="text-sm" id="currentDate"></p>
+                        <p class="text-xs text-blue-100" id="currentTime"></p>
+                    </div>
+                    <button id="logoutBtn" class="bg-blue-700 hover:bg-blue-800 px-3 py-1 rounded text-sm">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="bg-white shadow-sm">
+            <div class="flex overflow-x-auto">
+                <button class="nav-btn active px-6 py-3 text-sm font-medium border-b-2 border-blue-600 text-blue-600" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                </button>
+                <button class="nav-btn px-6 py-3 text-sm font-medium text-gray-600 hover:text-blue-600" data-tab="tickets">
+                    <i class="fas fa-ticket-alt mr-2"></i>Open Tickets
+                </button>
+                <button class="nav-btn px-6 py-3 text-sm font-medium text-gray-600 hover:text-blue-600" data-tab="orders">
+                    <i class="fas fa-box mr-2"></i>Orders
+                </button>
+                <button class="nav-btn px-6 py-3 text-sm font-medium text-gray-600 hover:text-blue-600" data-tab="resolved">
+                    <i class="fas fa-check-circle mr-2"></i>Resolved
+                </button>
+            </div>
+        </nav>
+
+        <!-- Notifications -->
+        <div id="notifications" class="fixed top-20 right-4 z-50 max-w-sm"></div>
+
+        <!-- Content Area -->
+        <main class="p-4 pb-20">
+            <!-- Dashboard Tab -->
+            <div id="dashboardTab" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white rounded-lg shadow p-4 card-hover">
+                        <div class="flex items-center">
+                            <div class="bg-red-100 p-3 rounded-full">
+                                <i class="fas fa-exclamation-triangle text-red-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Open Tickets</p>
+                                <p class="text-2xl font-bold" id="openTicketsCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow p-4 card-hover">
+                        <div class="flex items-center">
+                            <div class="bg-yellow-100 p-3 rounded-full">
+                                <i class="fas fa-clock text-yellow-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">In Progress</p>
+                                <p class="text-2xl font-bold" id="inProgressCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow p-4 card-hover">
+                        <div class="flex items-center">
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-check-circle text-green-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Resolved Today</p>
+                                <p class="text-2xl font-bold" id="resolvedTodayCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow p-4 card-hover">
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-box text-blue-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-600">Today's Orders</p>
+                                <p class="text-2xl font-bold" id="todayOrdersCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg shadow p-4">
+                        <h3 class="text-lg font-semibold mb-4">Recent Tickets</h3>
+                        <div id="recentTicketsList" class="space-y-3">
+                            <!-- Recent tickets will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow p-4">
+                        <h3 class="text-lg font-semibold mb-4">Quick Actions</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <button class="quick-action-btn bg-blue-50 hover:bg-blue-100 p-4 rounded-lg text-center" data-tab="tickets">
+                                <i class="fas fa-ticket-alt text-blue-600 text-xl mb-2"></i>
+                                <p class="text-sm font-medium">View Tickets</p>
+                            </button>
+                            
+                            <button class="quick-action-btn bg-green-50 hover:bg-green-100 p-4 rounded-lg text-center" onclick="createNewTicket()">
+                                <i class="fas fa-plus text-green-600 text-xl mb-2"></i>
+                                <p class="text-sm font-medium">New Ticket</p>
+                            </button>
+                            
+                            <button class="quick-action-btn bg-purple-50 hover:bg-purple-100 p-4 rounded-lg text-center" data-tab="orders">
+                                <i class="fas fa-search text-purple-600 text-xl mb-2"></i>
+                                <p class="text-sm font-medium">Search Orders</p>
+                            </button>
+                            
+                            <button class="quick-action-btn bg-orange-50 hover:bg-orange-100 p-4 rounded-lg text-center" data-tab="resolved">
+                                <i class="fas fa-chart-line text-orange-600 text-xl mb-2"></i>
+                                <p class="text-sm font-medium">Reports</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tickets Tab -->
+            <div id="ticketsTab" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow mb-4">
+                    <div class="p-4 border-b">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+                            <h2 class="text-lg font-semibold">Open Support Tickets</h2>
+                            <div class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-4">
+                                <div class="relative">
+                                    <input type="text" id="ticketSearch" placeholder="Search tickets..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                                </div>
+                                <select id="priorityFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                                    <option value="">All Priorities</option>
+                                    <option value="high">High</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="low">Low</option>
+                                </select>
+                                <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                                    <option value="">All Statuses</option>
+                                    <option value="open">Open</option>
+                                    <option value="in-progress">In Progress</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="ticketsList" class="divide-y">
+                        <!-- Tickets will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="ordersTab" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-4 border-b">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+                            <h2 class="text-lg font-semibold">Order Management</h2>
+                            <div class="flex space-x-4">
+                                <button class="order-filter-btn bg-blue-600 text-white px-4 py-2 rounded-lg text-sm" data-filter="today">Today's Orders</button>
+                                <button class="order-filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm" data-filter="past">Past Orders</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="ordersList" class="divide-y">
+                        <!-- Orders will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resolved Tab -->
+            <div id="resolvedTab" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-4 border-b">
+                        <h2 class="text-lg font-semibold">Resolved Tickets</h2>
+                        <p class="text-sm text-gray-600">View completed and archived tickets</p>
+                    </div>
+                    <div id="resolvedTicketsList" class="divide-y">
+                        <!-- Resolved tickets will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Ticket Detail Modal -->
+    <div id="ticketModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto fade-in">
+            <div class="p-4 border-b flex justify-between items-center">
+                <h3 class="text-lg font-semibold">Ticket Details</h3>
+                <button id="closeTicketModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="ticketModalContent" class="p-4">
+                <!-- Ticket details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="orderModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto fade-in">
+            <div class="p-4 border-b flex justify-between items-center">
+                <h3 class="text-lg font-semibold">Order Details</h3>
+                <button id="closeOrderModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="orderModalContent" class="p-4">
+                <!-- Order details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- New Ticket Modal -->
+    <div id="newTicketModal" class="fixed inset-0 bg-black bg-opacity-50 modal-overlay hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto fade-in">
+            <div class="p-4 border-b flex justify-between items-center">
+                <h3 class="text-lg font-semibold">Create New Ticket</h3>
+                <button id="closeNewTicketModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="newTicketModalContent" class="p-4">
+                <form id="newTicketForm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Customer Name</label>
+                            <input type="text" id="newCustomerName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Customer Email</label>
+                            <input type="email" id="newCustomerEmail" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Customer Phone</label>
+                            <input type="tel" id="newCustomerPhone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Related Order ID</label>
+                            <input type="text" id="newRelatedOrderId" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Priority</label>
+                            <select id="newPriority" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                                <option value="">Select Priority</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                            <select id="newStatus" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                                <option value="open">Open</option>
+                                <option value="in-progress">In Progress</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Issue Summary</label>
+                        <input type="text" id="newIssueSummary" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Issue Description</label>
+                        <textarea id="newIssueDescription" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required></textarea>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-4">
+                        <button type="button" id="cancelNewTicket" class="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                            Create Ticket
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../ticket/ticket.js"></script>
+</body>
+</html>

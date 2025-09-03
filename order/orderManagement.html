@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management - Bakery Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f8b195',
+                        secondary: '#f67280',
+                        dark: '#355c7d',
+                        light: '#f9f7f7',
+                        danger: '#c06c84',
+                        success: '#6c5b7b'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="order.css">
+   
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <!-- Desktop Sidebar -->
+    <div class="fixed left-0 top-0 bg-dark text-white w-64 h-full flex-shrink-0 hidden md:flex flex-col sidebar-transition z-30" id="sidebar">
+        <div class="p-4 border-b border-gray-700">
+            <div class="flex items-center justify-between">
+                <span class="text-xl font-bold sidebar-text">Bakery Admin</span>
+                <button class="text-white hover:text-gray-300 transition-colors flex-shrink-0" id="toggleSidebar">
+                    <i class="fas fa-chevron-left" id="toggleIcon"></i>
+                </button>
+            </div>
+        </div>
+        <nav class="flex-1 p-4 overflow-y-auto">
+            <ul class="space-y-2">
+                <li>
+                    <a href="../index.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Dashboard">
+                        <i class="fas fa-tachometer-alt min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../ProductManagement/productManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Product Management">
+                        <i class="fas fa-birthday-cake min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Product Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../sales/SalesReport.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Sales Reports">
+                        <i class="fas fa-chart-line min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Sales Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../order/orderManagement.html" class="flex items-center space-x-3 p-3 rounded-lg bg-primary text-dark font-medium transition-colors group" title="Order Management">
+                        <i class="fas fa-shopping-bag min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Order Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../CustomerAccountmanagement/customerAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Customer Accounts">
+                        <i class="fas fa-users min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Customer Accounts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../DiscountPromotionManagement/discountPromotionManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Discounts & Promotions">
+                        <i class="fas fa-percent min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Discounts & Promotions</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../Inventory/inventoryManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Inventory">
+                        <i class="fas fa-boxes min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Inventory</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../staff/staffAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Staff Management">
+                        <i class="fas fa-user-tie min-w-[20px] flex-shrink-0"></i>
+                        <span class="sidebar-text">Staff Management</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="p-4 border-t border-gray-700">
+            <a href="../Login/login.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Logout">
+                <i class="fas fa-sign-out-alt min-w-[20px] flex-shrink-0"></i>
+                <span class="sidebar-text">Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden" id="sidebarOverlay" style="display: none;">
+        <div class="bg-dark text-white w-64 h-full mobile-sidebar" id="mobileSidebarContent">
+            <div class="p-4 border-b border-gray-700">
+                <div class="flex items-center justify-between">
+                    <span class="text-xl font-bold">Bakery Admin</span>
+                    <button class="text-white hover:text-gray-300" id="closeMobileSidebar">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <nav class="p-4 overflow-y-auto h-full">
+                <ul class="space-y-2">
+                    <li><a href="../index.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                    <li><a href="../ProductManagement/productManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-birthday-cake"></i><span>Product Management</span></a></li>
+                    <li><a href="../sales/SalesReport.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-chart-line"></i><span>Sales Reports</span></a></li>
+                    <li><a href="../order/orderManagement.html" class="flex items-center space-x-3 p-3 rounded-lg bg-primary text-dark font-medium mobile-nav-link"><i class="fas fa-shopping-bag"></i><span>Order Management</span></a></li>
+                    <li><a href="../CustomerAccountmanagement/customerAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-users"></i><span>Customer Accounts</span></a></li>
+                    <li><a href="../DiscountPromotionManagement/discountPromotionManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-percent"></i><span>Discounts & Promotions</span></a></li>
+                    <li><a href="../Inventory/inventoryManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-boxes"></i><span>Inventory</span></a></li>
+                    <li><a href="../staff/staffAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-user-tie"></i><span>Staff Management</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-0 md:ml-64 main-content-shift" id="mainContent">
+        <!-- Top Navbar -->
+        <nav class="bg-white shadow-sm border-b px-6 py-4 sticky top-0 z-20">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <button class="md:hidden text-gray-600 hover:text-gray-800" id="mobileToggleSidebar">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800">Order Management</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-gray-800">
+                        <i class="fas fa-bell text-xl"></i>
+                    </button>
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="p-6">
+            <!-- Order Statistics -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+                <div class="bg-white rounded-lg shadow-sm p-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Total Orders</p>
+                            <p class="text-xl font-bold text-gray-900" id="totalOrders">156</p>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-shopping-bag text-blue-600"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Pending</p>
+                            <p class="text-xl font-bold text-yellow-600" id="pendingOrders">23</p>
+                        </div>
+                        <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clock text-yellow-600"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Preparing</p>
+                            <p class="text-xl font-bold text-purple-600" id="preparingOrders">18</p>
+                        </div>
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-utensils text-purple-600"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Ready</p>
+                            <p class="text-xl font-bold text-green-600" id="readyOrders">12</p>
+                        </div>
+                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-check-circle text-green-600"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Delivered</p>
+                            <p class="text-xl font-bold text-gray-600" id="deliveredOrders">103</p>
+                        </div>
+                        <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-truck text-gray-600"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Filter Section -->
+            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    <div class="flex flex-col sm:flex-row gap-4 flex-1">
+                        <div class="relative flex-1">
+                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="searchInput" placeholder="Search by order number, customer name..." 
+                                   class="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="preparing">Preparing</option>
+                            <option value="ready">Ready</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <input type="date" id="dateFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="clearFilters" class="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                            Clear Filters
+                        </button>
+                        <button id="exportOrders" class="px-4 py-2 bg-primary text-dark font-medium rounded-lg hover:bg-opacity-90 transition-colors">
+                            <i class="fas fa-download mr-2"></i>Export
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800">Orders List</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order #</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Items</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Orders will be populated here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                    <div class="text-sm text-gray-500">
+                        Showing <span id="showingStart">1</span> to <span id="showingEnd">10</span> of <span id="totalOrdersCount">156</span> orders
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button id="prevPage" class="px-3 py-1 text-sm border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                            Previous
+                        </button>
+                        <span id="currentPage" class="px-3 py-1 text-sm font-medium">1</span>
+                        <button id="nextPage" class="px-3 py-1 text-sm border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                            Next
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content w-full max-w-4xl mx-4">
+            <div class="bg-white rounded-lg overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-gray-800" id="modalOrderNumber">Order Details</h3>
+                    <button id="closeModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-6 max-h-96 overflow-y-auto">
+                    <div id="orderDetails">
+                        <!-- Order details will be populated here -->
+                    </div>
+                </div>
+                <div class="px-6 py-4 border-t border-gray-200 flex justify-end space-x-3">
+                    <button id="printOrder" class="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                        <i class="fas fa-print mr-2"></i>Print
+                    </button>
+                    <button id="updateOrderStatus" class="px-4 py-2 bg-primary text-dark font-medium rounded-lg hover:bg-opacity-90 transition-colors">
+                        Update Status
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Update Modal -->
+    <div id="statusModal" class="modal">
+        <div class="modal-content w-full max-w-md mx-4">
+            <div class="bg-white rounded-lg overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800">Update Order Status</h3>
+                </div>
+                <div class="p-6">
+                    <div class="mb-4">
+                        <label for="newStatus" class="block text-sm font-medium text-gray-700 mb-2">New Status</label>
+                        <select id="newStatus" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="preparing">Preparing</option>
+                            <option value="ready">Ready for Pickup/Delivery</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label for="statusNotes" class="block text-sm font-medium text-gray-700 mb-2">Notes (Optional)</label>
+                        <textarea id="statusNotes" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Add any notes about this status update..."></textarea>
+                    </div>
+                    <div class="flex items-center mb-4">
+                        <input type="checkbox" id="notifyCustomer" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                        <label for="notifyCustomer" class="ml-2 text-sm text-gray-700">Notify customer of status change</label>
+                    </div>
+                </div>
+                <div class="px-6 py-4 border-t border-gray-200 flex justify-end space-x-3">
+                    <button id="cancelStatusUpdate" class="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button id="confirmStatusUpdate" class="px-4 py-2 bg-primary text-dark font-medium rounded-lg hover:bg-opacity-90 transition-colors">
+                        Update Status
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../order/order.js"></script>
+</body>
+</html>

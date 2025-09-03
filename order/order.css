@@ -1,0 +1,67 @@
+.sidebar-transition {
+            transition: all 0.3s ease-in-out;
+        }
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+        .sidebar-text {
+            transition: opacity 0.2s ease-in-out;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .sidebar-collapsed .sidebar-text {
+            opacity: 0;
+            width: 0;
+        }
+        .main-content-shift {
+            transition: margin-left 0.3s ease-in-out;
+        }
+        .mobile-sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-sidebar.open {
+            transform: translateX(0);
+        }
+        .status-badge {
+            @apply px-3 py-1 text-xs font-semibold rounded-full;
+        }
+        .status-pending { @apply bg-yellow-100 text-yellow-800; }
+        .status-confirmed { @apply bg-blue-100 text-blue-800; }
+        .status-preparing { @apply bg-purple-100 text-purple-800; }
+        .status-ready { @apply bg-green-100 text-green-800; }
+        .status-delivered { @apply bg-gray-100 text-gray-800; }
+        .status-cancelled { @apply bg-red-100 text-red-800; }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .table-responsive {
+                display: block;
+                width: 100%;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    

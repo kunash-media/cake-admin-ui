@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f8b195',
+                        secondary: '#f67280',
+                        dark: '#355c7d',
+                        light: '#f9f7f7',
+                        danger: '#c06c84',
+                        success: '#6c5b7b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .sidebar-collapsed {
+            width: 80px;
+        }
+        .sidebar-collapsed .sidebar-text {
+            display: none;
+        }
+        .sidebar-transition {
+            transition: width 0.3s ease;
+        }
+        .main-content-shift {
+            transition: margin-left 0.3s ease;
+        }
+        .mobile-sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        .mobile-sidebar.open {
+            transform: translateX(0);
+        }
+        .notification-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .status-pulse-low {
+            animation: pulse 2s infinite;
+        }
+        .low-stock-highlight {
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @media (max-width: 768px) {
+            .sidebar-collapsed {
+                transform: translateX(-100%);
+            }
+            .main-content-shift {
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <!-- Desktop Sidebar -->
+    <div class="fixed left-0 top-0 bg-dark text-white w-64 h-full flex-shrink-0 hidden md:flex flex-col sidebar-transition z-30" id="sidebar">
+        <div class="p-4 border-b border-gray-700">
+            <div class="flex items-center justify-between">
+                <span class="text-xl font-bold sidebar-text">Bakery Admin</span>
+                <button class="text-white hover:text-gray-300 transition-colors flex-shrink-0" id="toggleSidebar">
+                    <i class="fas fa-chevron-left" id="toggleIcon"></i>
+                </button>
+            </div>
+        </div>
+        <nav class="flex-1 p-4 overflow-y-auto">
+            <ul class="space-y-2">
+                <li><a href="../index.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Dashboard"><i class="fas fa-tachometer-alt min-w-[20px] flex-shrink-0"></i><span class="sidebar-text">Dashboard</span></a></li>
+                <li><a href="../ProductManagement/productManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Product Management"><i class="fas fa-birthday-cake min-w-[20px] flex-shrink-0"></i><span class="sidebar-text">Product Management</span></a></li>
+                <li><a href="../sales/SalesReport.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Sales Reports"><i class="fas fa-chart-line min-w-[20px] flex-shrink-0"></i><span class="sidebar-text">Sales Reports</span></a></li>
+                <li><a href="../order/orderManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Order Management"><i class="fas fa-shopping-bag min-w-[20px] flex-shrink-0"></i><span class="sidebar-text">Order Management</span></a></li>
+                <li><a href="../CustomerAccountmanagement/customerAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Customer Accounts"><i class="fas fa-users min-w-[20px] flex-shrink-0"></i><span class="sidebar-text">Customer Accounts</span></a></li>
+                <li><a href="../DiscountPromotionManagement/discountPromotionManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Discounts & Promotions"><i class="fas fa-percent min-w-[20px] flex-shrink-0"></i><span class="sidebar-text">Discounts & Promotions</span></a></li>
+                <li><a href="../Inventory/inventoryManagement.html" class="flex items-center space-x-3 p-3 rounded-lg bg-primary text-dark font-medium transition-colors group" title="Inventory"><i class="fas fa-boxes min-w-[20px] flex-shrink-0"></i><span class="sidebar-text">Inventory</span></a></li>
+                <li><a href="../staff/staffAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Staff Management"><i class="fas fa-user-tie min-w-[20px] flex-shrink-0"></i><span class="sidebar-text">Staff Management</span></a></li>
+            </ul>
+        </nav>
+        <div class="p-4 border-t border-gray-700">
+            <a href="../Login/login.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 transition-colors group" title="Logout">
+                <i class="fas fa-sign-out-alt min-w-[20px] flex-shrink-0"></i>
+                <span class="sidebar-text">Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden" id="sidebarOverlay" style="display: none;">
+        <div class="bg-dark text-white w-64 h-full mobile-sidebar" id="mobileSidebarContent">
+            <div class="p-4 border-b border-gray-700">
+                <div class="flex items-center justify-between">
+                    <span class="text-xl font-bold">Bakery Admin</span>
+                    <button class="text-white hover:text-gray-300" id="closeMobileSidebar">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <nav class="p-4 overflow-y-auto h-full">
+                <ul class="space-y-2">
+                    <li><a href="../index.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+                    <li><a href="../ProductManagement/productManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-birthday-cake"></i><span>Product Management</span></a></li>
+                    <li><a href="../sales/SalesReport.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-chart-line"></i><span>Sales Reports</span></a></li>
+                    <li><a href="../order/orderManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-shopping-bag"></i><span>Order Management</span></a></li>
+                    <li><a href="../CustomerAccountmanagement/customerAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-users"></i><span>Customer Accounts</span></a></li>
+                    <li><a href="../DiscountPromotionManagement/discountPromotionManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-percent"></i><span>Discounts & Promotions</span></a></li>
+                    <li><a href="../Inventory/inventoryManagement.html" class="flex items-center space-x-3 p-3 rounded-lg bg-primary text-dark font-medium mobile-nav-link"><i class="fas fa-boxes"></i><span>Inventory</span></a></li>
+                    <li><a href="../staff/staffAccountManagement.html" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-700 mobile-nav-link"><i class="fas fa-user-tie"></i><span>Staff Management</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 ml-0 md:ml-64 main-content-shift" id="mainContent">
+        <!-- Top Navbar -->
+        <nav class="bg-white shadow-sm border-b px-6 py-4 sticky top-0 z-20">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <button class="md:hidden text-gray-600 hover:text-gray-800" id="mobileToggleSidebar">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800">Inventory Management</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button class="text-gray-600 hover:text-gray-800 relative" id="alertsBtn">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center notification-badge" id="alertCount">3</span>
+                        </button>
+                        <!-- Alerts Dropdown -->
+                        <div class="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-lg border hidden" id="alertsDropdown">
+                            <div class="p-4 border-b">
+                                <h3 class="font-semibold text-gray-800">Low Stock Alerts</h3>
+                            </div>
+                            <div class="max-h-64 overflow-y-auto" id="alertsList">
+                                <!-- Dynamic alerts will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="p-6">
+            <!-- Overview Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-green-500">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Total Products</p>
+                            <p class="text-3xl font-bold text-gray-900" id="totalProducts">0</p>
+                        </div>
+                        <i class="fas fa-boxes text-green-500 text-2xl"></i>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-red-500">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Low Stock Items</p>
+                            <p class="text-3xl font-bold text-gray-900" id="lowStockItems">0</p>
+                        </div>
+                        <i class="fas fa-exclamation-triangle text-red-500 text-2xl"></i>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-yellow-500">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Total Value</p>
+                            <p class="text-3xl font-bold text-gray-900" id="totalValue">₹0</p>
+                        </div>
+                        <i class="fas fa-rupee-sign text-yellow-500 text-2xl"></i>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-blue-500">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Last Updated</p>
+                            <p class="text-sm font-bold text-gray-900" id="lastUpdated">Just now</p>
+                        </div>
+                        <i class="fas fa-clock text-blue-500 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-4 md:space-y-0">
+                    <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
+                        <button class="bg-primary text-dark px-4 py-2 rounded-lg font-medium hover:bg-opacity-80 transition-colors flex items-center space-x-2" id="addProductBtn">
+                            <i class="fas fa-plus"></i>
+                            <span>Add Product</span>
+                        </button>
+                        <button class="bg-green-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-700 transition-colors flex items-center space-x-2" id="bulkUpdateBtn">
+                            <i class="fas fa-upload"></i>
+                            <span>Bulk Update</span>
+                        </button>
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center space-x-2" id="exportBtn">
+                            <i class="fas fa-download"></i>
+                            <span>Export</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4 w-full md:w-auto">
+                        <div class="relative">
+                            <input type="text" placeholder="Search products..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent w-full md:w-64" id="searchInput">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Breads">Breads</option>
+                            <option value="Cakes">Cakes</option>
+                            <option value="Pastries">Pastries</option>
+                            <option value="Cookies">Cookies</option>
+                            <option value="Ingredients">Ingredients</option>
+                        </select>
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" id="stockFilter">
+                            <option value="">All Stock Levels</option>
+                            <option value="low">Low Stock</option>
+                            <option value="medium">Medium Stock</option>
+                            <option value="high">High Stock</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Table -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-800">Inventory Overview</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vendor Name</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vendor Contact Number</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Current Stock</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Min Threshold</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unit Price</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total Value</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="inventoryTableBody">
+                            <!-- Dynamic content will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Historical Data Section -->
+            <div class="mt-8 bg-white rounded-lg shadow-sm p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-lg font-semibold text-gray-800">Inventory Trends</h2>
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" id="chartPeriod">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30">Last 30 Days</option>
+                        <option value="90">Last 3 Months</option>
+                    </select>
+                </div>
+                <div class="h-96">
+                    <canvas id="inventoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 modal-content">
+            <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                <h3 class="text-lg font-semibold text-gray-800" id="modalTitle">Add New Product</h3>
+                <button type="button" class="text-gray-600 hover:text-gray-800 transition-colors" id="closeProductBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="productForm" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Product Name</label>
+                    <input type="text" id="productName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                    <select id="productCategory" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                        <option value="">Select Category</option>
+                        <option value="Breads">Breads</option>
+                        <option value="Cakes">Cakes</option>
+                        <option value="Pastries">Pastries</option>
+                        <option value="Cookies">Cookies</option>
+                        <option value="Ingredients">Ingredients</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Vendor Name</label>
+                    <input type="text" id="vendorName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Vendor Contact Number</label>
+                    <input type="tel" id="vendorContactNumber" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" pattern="[0-9]{10}" required>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Current Stock</label>
+                        <input type="number" id="currentStock" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" min="0" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Min Threshold</label>
+                        <input type="number" id="minThreshold" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" min="0" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Unit Price (₹)</label>
+                    <input type="number" id="unitPrice" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" min="0" step="0.01" required>
+                </div>
+                <div class="flex justify-end space-x-4 mt-6">
+                    <button type="button" class="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="bg-primary text-dark px-6 py-2 rounded-lg font-medium hover:bg-opacity-80 transition-colors">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stock Update Modal -->
+    <div class="modal" id="stockUpdateModal">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 modal-content">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-800">Update Stock</h3>
+                <p class="text-sm text-gray-600" id="updateProductName"></p>
+            </div>
+            <form id="stockUpdateForm" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Current Stock</label>
+                    <input type="number" id="currentStockDisplay" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100" readonly>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Action</label>
+                    <select id="stockAction" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="add">Add Stock</option>
+                        <option value="subtract">Subtract Stock</option>
+                        <option value="set">Set Exact Amount</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Quantity</label>
+                    <input type="number" id="stockQuantity" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" min="0" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Vendor Name (Optional)</label>
+                    <input type="text" id="vendorName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Vendor Contact (Optional)</label>
+                    <input type="tel" id="vendorContact" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" pattern="[0-9]{10}">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Reason (Optional)</label>
+                    <textarea id="stockReason" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" rows="2" placeholder="e.g., New delivery, Sale, Damage"></textarea>
+                </div>
+                <div class="flex justify-end space-x-4 mt-6">
+                    <button type="button" class="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors" id="cancelStockBtn">Cancel</button>
+                    <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700 transition-colors">Update Stock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product History Modal -->
+    <div class="modal" id="historyModal">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4 modal-content">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-800">Product History</h3>
+                <p class="text-sm text-gray-600" id="historyProductName"></p>
+            </div>
+            <div class="p-6 max-h-96 overflow-y-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                            <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                            <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+                            <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vendor Name</th>
+                            <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vendor Contact</th>
+                            <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="historyTableBody">
+                        <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="px-6 py-4 border-t border-gray-200 flex justify-end">
+                <button type="button" class="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors" id="closeHistoryBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample inventory data with standardized vendorName and vendorContactNumber
+        let inventoryData = [
+            {
+                id: 1,
+                name: "Whole Wheat Bread",
+                category: "Breads",
+                vendorName: "John Doe",
+                vendorContactNumber: "9876543210",
+                currentStock: 5,
+                minThreshold: 10,
+                unitPrice: 45.00,
+                lastUpdated: new Date(),
+                history: [
+                    {
+                        date: new Date('2025-07-15T10:00:00'),
+                        action: 'Add',
+                        quantity: 20,
+                        vendorName: "Bakery Supplier",
+                        vendorContact: "9123456789",
+                        reason: "New delivery"
+                    },
+                    {
+                        date: new Date('2025-07-16T14:30:00'),
+                        action: 'Subtract',
+                        quantity: 10,
+                        vendorName: "",
+                        vendorContact: "",
+                        reason: "Sale"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                name: "Chocolate Cake",
+                category: "Cakes",
+                vendorName: "Jane Smith",
+                vendorContactNumber: "8765432109",
+                currentStock: 25,
+                minThreshold: 8,
+                unitPrice: 450.00,
+                lastUpdated: new Date(),
+                history: [
+                    {
+                        date: new Date('2025-07-14T09:15:00'),
+                        action: 'Add',
+                        quantity: 15,
+                        vendorName: "Sweet Supplies",
+                        vendorContact: "9012345678",
+                        reason: "Restock"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                name: "Croissant",
+                category: "Pastries",
+                vendorName: "Alice Brown",
+                vendorContactNumber: "7654321098",
+                currentStock: 3,
+                minThreshold: 15,
+                unitPrice: 35.00,
+                lastUpdated: new Date(),
+                history: [
+                    {
+                        date: new Date('2025-07-17T11:45:00'),
+                        action: 'Subtract',
+                        quantity: 5,
+                        vendorName: "",
+                        vendorContact: "",
+                        reason: "Damaged"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                name: "Butter Cookies",
+                category: "Cookies",
+                vendorName: "Bob Wilson",
+                vendorContactNumber: "6543210987",
+                currentStock: 50,
+                minThreshold: 20,
+                unitPrice: 25.00,
+                lastUpdated: new Date(),
+                history: [
+                    {
+                        date: new Date('2025-07-13T08:00:00'),
+                        action: 'Add',
+                        quantity: 30,
+                        vendorName: "Cookie Co.",
+                        vendorContact: "8901234567",
+                        reason: "Bulk order"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                name: "All Purpose Flour",
+                category: "Ingredients",
+                vendorName: "Emma Davis",
+                vendorContactNumber: "5432109876",
+                currentStock: 2,
+                minThreshold: 5,
+                unitPrice: 80.00,
+                lastUpdated: new Date(),
+                history: [
+                    {
+                        date: new Date('2025-07-16T16:20:00'),
+                        action: 'Set',
+                        quantity: 2,
+                        vendorName: "Flour Mills",
+                        vendorContact: "7890123456",
+                        reason: "Inventory adjustment"
+                    }
+                ]
+            }
+        ];
+
+        let currentEditId = null;
+        let currentStockEditId = null;
+        let currentHistoryId = null;
+        let inventoryChart = null;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSidebar();
+            updateOverviewCards();
+            renderInventoryTable();
+            updateAlerts();
+            initializeChart();
+            initializeEventListeners();
+        });
+
+        // Sidebar functionality
+        function initializeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.getElementById('toggleSidebar');
+            const toggleIcon = document.getElementById('toggleIcon');
+            const mainContent = document.getElementById('mainContent');
+            const mobileToggle = document.getElementById('mobileToggleSidebar');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const mobileSidebarContent = document.getElementById('mobileSidebarContent');
+            const closeMobileSidebar = document.getElementById('closeMobileSidebar');
+
+            // Desktop sidebar toggle
+            toggleBtn?.addEventListener('click', function() {
+                sidebar.classList.toggle('sidebar-collapsed');
+                if (sidebar.classList.contains('sidebar-collapsed')) {
+                    toggleIcon.classList.replace('fa-chevron-left', 'fa-chevron-right');
+                    mainContent.style.marginLeft = '80px';
+                } else {
+                    toggleIcon.classList.replace('fa-chevron-right', 'fa-chevron-left');
+                    mainContent.style.marginLeft = '256px';
+                }
+            });
+
+            // Mobile sidebar toggle
+            mobileToggle?.addEventListener('click', function() {
+                sidebarOverlay.style.display = 'block';
+                setTimeout(() => mobileSidebarContent.classList.add('open'), 10);
+            });
+
+            // Close mobile sidebar
+            [closeMobileSidebar, sidebarOverlay]?.forEach(element => {
+                element?.addEventListener('click', function() {
+                    mobileSidebarContent.classList.remove('open');
+                    setTimeout(() => sidebarOverlay.style.display = 'none', 300);
+                });
+            });
+        }
+
+        // Update overview cards
+        function updateOverviewCards() {
+            const totalProducts = inventoryData.length;
+            const lowStockItems = inventoryData.filter(item => item.currentStock <= item.minThreshold).length;
+            const totalValue = inventoryData.reduce((sum, item) => sum + (item.currentStock * item.unitPrice), 0);
+            
+            document.getElementById('totalProducts').textContent = totalProducts;
+            document.getElementById('lowStockItems').textContent = lowStockItems;
+            document.getElementById('totalValue').textContent = `₹${totalValue.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+            document.getElementById('lastUpdated').textContent = new Date().toLocaleString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Render inventory table
+        function renderInventoryTable(data = inventoryData) {
+            const tbody = document.getElementById('inventoryTableBody');
+            tbody.innerHTML = '';
+
+            data.forEach(item => {
+                const stockLevel = getStockLevel(item);
+                const isLowStock = item.currentStock <= item.minThreshold;
+                const row = document.createElement('tr');
+                row.className = `hover:bg-gray-50 transition-colors fade-in ${isLowStock ? 'low-stock-highlight' : ''}`;
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="font-medium text-gray-900">${item.name}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                            ${item.category}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${item.vendorName}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${item.vendorContactNumber}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">${item.currentStock}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">${item.minThreshold}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">₹${item.unitPrice.toFixed(2)}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">₹${(item.currentStock * item.unitPrice).toFixed(2)}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${stockLevel.badge} ${stockLevel.class}">
+                            ${stockLevel.icon} ${stockLevel.text}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <div class="flex space-x-2">
+                            <button onclick="openStockUpdateModal(${item.id})" class="text-blue-600 hover:text-blue-900 transition-colors" title="Update Stock">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="openProductModal(${item.id})" class="text-green-600 hover:text-green-900 transition-colors" title="Edit Product">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                            <button onclick="openHistoryModal(${item.id})" class="text-purple-600 hover:text-purple-900 transition-colors" title="View History">
+                                <i class="fas fa-history"></i>
+                            </button>
+                            <button onclick="deleteProduct(${item.id})" class="text-red-600 hover:text-red-900 transition-colors" title="Delete Product">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Get stock level information
+        function getStockLevel(item) {
+            const ratio = item.currentStock / item.minThreshold;
+            if (ratio <= 1) {
+                return {
+                    class: 'status-pulse-low',
+                    badge: 'bg-red-100 text-red-800',
+                    text: 'Low Stock',
+                    icon: '<i class="fas fa-exclamation-triangle mr-1"></i>'
+                };
+            } else if (ratio <= 2) {
+                return {
+                    class: '',
+                    badge: 'bg-yellow-100 text-yellow-800',
+                    text: 'Medium Stock',
+                    icon: '<i class="fas fa-exclamation-circle mr-1"></i>'
+                };
+            } else {
+                return {
+                    class: '',
+                    badge: 'bg-green-100 text-green-800',
+                    text: 'High Stock',
+                    icon: '<i class="fas fa-check-circle mr-1"></i>'
+                };
+            }
+        }
+
+        // Update alerts
+        function updateAlerts() {
+            const lowStockItems = inventoryData.filter(item => item.currentStock <= item.minThreshold);
+            const alertCount = document.getElementById('alertCount');
+            const alertsList = document.getElementById('alertsList');
+            
+            alertCount.textContent = lowStockItems.length;
+            alertCount.style.display = lowStockItems.length > 0 ? 'flex' : 'none';
+            
+            alertsList.innerHTML = '';
+            lowStockItems.forEach(item => {
+                const alertItem = document.createElement('div');
+                alertItem.className = 'p-3 border-b border-gray-100 hover:bg-gray-50';
+                alertItem.innerHTML = `
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-exclamation-triangle text-red-500 mt-1"></i>
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-gray-900">${item.name}</p>
+                            <p class="text-xs text-gray-500">Stock: ${item.currentStock} | Min: ${item.minThreshold}</p>
+                        </div>
+                        <button onclick="openStockUpdateModal(${item.id})" class="text-blue-600 hover:text-blue-800 text-xs">
+                            Update
+                        </button>
+                    </div>
+                `;
+                alertsList.appendChild(alertItem);
+            });
+
+            if (lowStockItems.length === 0) {
+                alertsList.innerHTML = '<div class="p-4 text-center text-gray-500"><i class="fas fa-check-circle text-green-500 mb-2"></i><br>No low stock alerts</div>';
+            }
+        }
+
+        // Initialize chart
+        function initializeChart() {
+            const ctx = document.getElementById('inventoryChart').getContext('2d');
+            
+            // Generate sample historical data
+            const days = parseInt(document.getElementById('chartPeriod').value) || 7;
+            const dates = [];
+            const stockData = [];
+            const valueData = [];
+            
+            for (let i = days - 1; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                dates.push(date.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }));
+                
+                // Simulate stock fluctuations
+                const totalStock = inventoryData.reduce((sum, item) => sum + item.currentStock, 0) + Math.random() * 50 - 25;
+                const totalValue = inventoryData.reduce((sum, item) => sum + (item.currentStock * item.unitPrice), 0) + Math.random() * 5000 - 2500;
+                
+                stockData.push(Math.max(0, totalStock));
+                valueData.push(Math.max(0, totalValue));
+            }
+            
+            inventoryChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Total Stock Quantity',
+                        data: stockData,
+                        borderColor: '#f8b195',
+                        backgroundColor: 'rgba(248, 177, 149, 0.1)',
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    }, {
+                        label: 'Total Inventory Value (₹)',
+                        data: valueData,
+                        borderColor: '#355c7d',
+                        backgroundColor: 'rgba(53, 92, 125, 0.1)',
+                        tension: 0.4,
+                        yAxisID: 'y1'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    scales: {
+                        x: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Date'
+                            }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Stock Quantity'
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Value (₹)'
+                            },
+                            grid: {
+                                drawOnChartArea: false,
+                            },
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const filteredData = inventoryData.filter(item => 
+                    item.name.toLowerCase().includes(searchTerm) ||
+                    item.category.toLowerCase().includes(searchTerm) ||
+                    item.vendorName.toLowerCase().includes(searchTerm) ||
+                    item.vendorContactNumber.includes(searchTerm)
+                );
+                renderInventoryTable(filteredData);
+            });
+
+            // Category filter
+            document.getElementById('categoryFilter').addEventListener('change', function(e) {
+                const category = e.target.value;
+                const filteredData = category ? 
+                    inventoryData.filter(item => item.category === category) : 
+                    inventoryData;
+                renderInventoryTable(filteredData);
+            });
+
+            // Stock level filter
+            document.getElementById('stockFilter').addEventListener('change', function(e) {
+                const level = e.target.value;
+                let filteredData = inventoryData;
+                
+                if (level === 'low') {
+                    filteredData = inventoryData.filter(item => item.currentStock <= item.minThreshold);
+                } else if (level === 'medium') {
+                    filteredData = inventoryData.filter(item => {
+                        const ratio = item.currentStock / item.minThreshold;
+                        return ratio > 1 && ratio <= 2;
+                    });
+                } else if (level === 'high') {
+                    filteredData = inventoryData.filter(item => item.currentStock / item.minThreshold > 2);
+                }
+                
+                renderInventoryTable(filteredData);
+            });
+
+            // Chart period selector
+            document.getElementById('chartPeriod').addEventListener('change', function(e) {
+                if (inventoryChart) {
+                    inventoryChart.destroy();
+                }
+                initializeChart();
+            });
+
+            // Alerts dropdown toggle
+            document.getElementById('alertsBtn').addEventListener('click', function() {
+                const dropdown = document.getElementById('alertsDropdown');
+                dropdown.classList.toggle('hidden');
+            });
+
+            // Close alerts dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                const alertsBtn = document.getElementById('alertsBtn');
+                const alertsDropdown = document.getElementById('alertsDropdown');
+                if (!alertsBtn.contains(e.target) && !alertsDropdown.contains(e.target)) {
+                    alertsDropdown.classList.add('hidden');
+                }
+            });
+
+            // Modal event listeners
+            document.getElementById('addProductBtn').addEventListener('click', () => openProductModal());
+            document.getElementById('cancelBtn').addEventListener('click', closeProductModal);
+            document.getElementById('closeProductBtn').addEventListener('click', closeProductModal);
+            document.getElementById('cancelStockBtn').addEventListener('click', closeStockUpdateModal);
+            document.getElementById('closeHistoryBtn').addEventListener('click', closeHistoryModal);
+            
+            // Form submissions
+            document.getElementById('productForm').addEventListener('submit', handleProductSubmit);
+            document.getElementById('stockUpdateForm').addEventListener('submit', handleStockUpdate);
+
+            // Export functionality
+            document.getElementById('exportBtn').addEventListener('click', exportInventoryData);
+        }
+
+        // Modal functions
+        function openProductModal(id = null) {
+            currentEditId = id;
+            const modal = document.getElementById('productModal');
+            const title = document.getElementById('modalTitle');
+            const form = document.getElementById('productForm');
+            
+            if (id) {
+                const product = inventoryData.find(item => item.id === id);
+                title.textContent = 'Edit Product';
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productCategory').value = product.category;
+                document.getElementById('vendorName').value = product.vendorName;
+                document.getElementById('vendorContactNumber').value = product.vendorContactNumber;
+                document.getElementById('currentStock').value = product.currentStock;
+                document.getElementById('minThreshold').value = product.minThreshold;
+                document.getElementById('unitPrice').value = product.unitPrice;
+            } else {
+                title.textContent = 'Add New Product';
+                form.reset();
+            }
+            
+            modal.classList.add('show');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('show');
+            currentEditId = null;
+        }
+
+        function openStockUpdateModal(id) {
+            currentStockEditId = id;
+            const product = inventoryData.find(item => item.id === id);
+            const modal = document.getElementById('stockUpdateModal');
+            
+            document.getElementById('updateProductName').textContent = product.name;
+            document.getElementById('currentStockDisplay').value = product.currentStock;
+            document.getElementById('stockUpdateForm').reset();
+            document.getElementById('stockAction').value = 'add';
+            
+            modal.classList.add('show');
+        }
+
+        function closeStockUpdateModal() {
+            document.getElementById('stockUpdateModal').classList.remove('show');
+            currentStockEditId = null;
+        }
+
+        function openHistoryModal(id) {
+            currentHistoryId = id;
+            const product = inventoryData.find(item => item.id === id);
+            const modal = document.getElementById('historyModal');
+            const tbody = document.getElementById('historyTableBody');
+            
+            document.getElementById('historyProductName').textContent = product.name;
+            tbody.innerHTML = '';
+            
+            if (product.history.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-500">No history available</td></tr>';
+            } else {
+                product.history.sort((a, b) => new Date(b.date) - new Date(a.date)); // Sort by date descending
+                product.history.forEach(entry => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td class="px-4 py-2 whitespace-nowrap">${new Date(entry.date).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</td>
+                        <td class="px-4 py-2 whitespace-nowrap">${entry.action}</td>
+                        <td class="px-4 py-2 whitespace-nowrap">${entry.quantity}</td>
+                        <td class="px-4 py-2 whitespace-nowrap">${entry.vendorName || '-'}</td>
+                        <td class="px-4 py-2 whitespace-nowrap">${entry.vendorContact || '-'}</td>
+                        <td class="px-4 py-2 whitespace-nowrap">${entry.reason || '-'}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+            
+            modal.classList.add('show');
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('historyModal').classList.remove('show');
+            currentHistoryId = null;
+        }
+
+        // Form handlers
+        function handleProductSubmit(e) {
+            e.preventDefault();
+            
+            const productData = {
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                vendorName: document.getElementById('vendorName').value,
+                vendorContactNumber: document.getElementById('vendorContactNumber').value,
+                currentStock: parseInt(document.getElementById('currentStock').value),
+                minThreshold: parseInt(document.getElementById('minThreshold').value),
+                unitPrice: parseFloat(document.getElementById('unitPrice').value),
+                lastUpdated: new Date(),
+                history: currentEditId ? inventoryData.find(item => item.id === currentEditId).history : []
+            };
+            
+            if (currentEditId) {
+                const index = inventoryData.findIndex(item => item.id === currentEditId);
+                inventoryData[index] = { ...inventoryData[index], ...productData };
+                showNotification('Product updated successfully!', 'success');
+            } else {
+                const newId = Math.max(...inventoryData.map(item => item.id), 0) + 1;
+                inventoryData.push({ id: newId, ...productData });
+                showNotification('Product added successfully!', 'success');
+            }
+            
+            updateOverviewCards();
+            renderInventoryTable();
+            updateAlerts();
+            closeProductModal();
+        }
+
+        function handleStockUpdate(e) {
+            e.preventDefault();
+            
+            const action = document.getElementById('stockAction').value;
+            const quantity = parseInt(document.getElementById('stockQuantity').value);
+            const vendorName = document.getElementById('vendorName').value;
+            const vendorContact = document.getElementById('vendorContact').value;
+            const reason = document.getElementById('stockReason').value;
+            
+            const productIndex = inventoryData.findIndex(item => item.id === currentStockEditId);
+            const product = inventoryData[productIndex];
+            
+            let newStock = product.currentStock;
+            
+            switch (action) {
+                case 'add':
+                    newStock += quantity;
+                    break;
+                case 'subtract':
+                    newStock = Math.max(0, newStock - quantity);
+                    break;
+                case 'set':
+                    newStock = quantity;
+                    break;
+            }
+            
+            // Add to product history
+            product.history.push({
+                date: new Date(),
+                action: action.charAt(0).toUpperCase() + action.slice(1),
+                quantity,
+                vendorName,
+                vendorContact,
+                reason
+            });
+            
+            inventoryData[productIndex].currentStock = newStock;
+            inventoryData[productIndex].lastUpdated = new Date();
+            
+            // Log the stock change
+            console.log(`Stock updated for ${product.name}: ${action} ${quantity} (Vendor: ${vendorName || 'N/A'}, Contact: ${vendorContact || 'N/A'}, Reason: ${reason || 'Not specified'})`);
+            
+            updateOverviewCards();
+            renderInventoryTable();
+            updateAlerts();
+            closeStockUpdateModal();
+            showNotification(`Stock updated for ${product.name}`, 'success');
+        }
+
+        // Delete product
+        function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                inventoryData = inventoryData.filter(item => item.id !== id);
+                updateOverviewCards();
+                renderInventoryTable();
+                updateAlerts();
+                showNotification('Product deleted successfully!', 'success');
+            }
+        }
+
+        // Export functionality
+        function exportInventoryData() {
+            const csvContent = [
+                ['Product Name', 'Category', 'Vendor Name', 'Vendor Contact Number', 'Current Stock', 'Min Threshold', 'Unit Price', 'Total Value', 'Status'].join(','),
+                ...inventoryData.map(item => [
+                    `"${item.name}"`,
+                    item.category,
+                    `"${item.vendorName}"`,
+                    item.vendorContactNumber,
+                    item.currentStock,
+                    item.minThreshold,
+                    item.unitPrice,
+                    (item.currentStock * item.unitPrice).toFixed(2),
+                    getStockLevel(item).text
+                ].join(','))
+            ].join('\n');
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `inventory_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            showNotification('Inventory data exported successfully!', 'success');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 transition-all duration-300 transform translate-x-full`;
+            
+            const colors = {
+                success: 'bg-green-500 text-white',
+                error: 'bg-red-500 text-white',
+                info: 'bg-blue-500 text-white',
+                warning: 'bg-yellow-500 text-black'
+            };
+            
+            notification.className += ` ${colors[type]}`;
+            notification.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : type === 'warning' ? 'exclamation' : 'info'}-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+                notification.classList.add('translate-x-0');
+            }, 100);
+            
+            // Auto remove
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Auto-refresh data every 30 seconds
+        setInterval(() => {
+            document.getElementById('lastUpdated').textContent = new Date().toLocaleString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }, 30000);
+
+        // Simulate automated alerts
+        setInterval(() => {
+            const lowStockItems = inventoryData.filter(item => item.currentStock <= item.minThreshold);
+            if (lowStockItems.length > 0) {
+                console.log('Automated alert: Low stock items detected', lowStockItems);
+            }
+        }, 60000);
+    </script>
+</body>
+</html>
